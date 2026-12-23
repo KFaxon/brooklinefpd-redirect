@@ -31,5 +31,17 @@ already covers it.
 - **DNS for `brooklinefpd.com`:** four `A` records on the bare name (`@`):
   `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
 
-The `www` record and the email records are separate and have nothing to do with
-this repository.
+**Never point `www` at GitHub.** GitHub's Pages settings may show a warning that
+the "alternate name" (`www.brooklinefpd.com`) is improperly configured, and its
+help pages suggest a `www` record for `github.io`. Do not add one: `www` is the
+real website, and changing it would take the website down.
+
+**Leave the email records alone.** They are in the same list at GoDaddy and have
+nothing to do with this repository.
+
+If the domain ever gets a `CAA` record, it must allow `letsencrypt.org` (for
+these pages) as well as Amazon (for the website), or a certificate will fail to
+renew.
+
+**To undo all of this:** delete the four `A` records and turn GoDaddy's domain
+forwarding back on, to `https://www.brooklinefpd.com`, permanent (301).
